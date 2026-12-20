@@ -32,3 +32,15 @@ jobs:
         with:
           name: MyFinance-apk
           path: MyFinance/app/build/outputs/apk/debug/*.apk
+          retention-days: 1
+      - name: Compiler la version de publication (mesures)
+        id: release
+        continue-on-error: true
+        working-directory: MyFinance
+        run: gradle assembleRelease --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: steps.release.outcome == 'success'
+        with:
+          name: MyFinance-apk-publication
+          path: MyFinance/app/build/outputs/apk/release/*.apk
+          retention-days: 1
